@@ -114,6 +114,32 @@ state is lost, every local file is uploaded again, so keep it on persistent stor
 
 ---
 
+## Docker image
+
+Pushing a tag `vMAJOR.MINOR.PATCH` (optionally with a pre-release suffix, e.g.
+`v1.2.0-rc.1`) runs the tests and publishes `ghcr.io/<owner>/obsidian-livesync-headless`
+with the version without the `v` (`1.2.0`). `latest` moves only on final releases.
+
+The image runs `node src/sync.mjs --daemon` as uid/gid `10000` and reads
+`/app/config.json`. Mount the config there, the vault at the configured `vaultPath`, and
+a writable volume for the state with `"statePath": "/data/sync-state.json"`:
+
+```yaml
+services:
+  obsidian-headless-sync:
+    image: ghcr.io/<owner>/obsidian-livesync-headless:1.1.0
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./vault:/app/vault
+      - ./data:/data
+```
+
+The vault and data folders must be writable by uid `10000`.
+
+---
+
 ## Usage
 
 ### Check Sync Status

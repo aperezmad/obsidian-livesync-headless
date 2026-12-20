@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+config.json
+sync-state.json
+src/sync-state.json
+vault
+.pnpm-store
+*.log
